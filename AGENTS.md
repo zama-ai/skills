@@ -44,7 +44,7 @@ tests/                          # Generator regression checks
 - [OpenZeppelin Confidential Contracts](https://github.com/OpenZeppelin/openzeppelin-confidential-contracts) — ERC-7984, token patterns
 - [Protocol registry](https://github.com/zama-ai/protocol-registry) — deployed addresses
 - The SDK's version-tagged `llms.txt` and official `examples/` — client code
-- The [Zama code examples](https://docs.zama.org/protocol/examples) — complete contracts with tests
+- The Hardhat and Foundry tutorials in the [Solidity guides](https://docs.zama.org/protocol/solidity-guides) — complete contracts with tests
 - The Solidity code map — Etherscan-verified mainnet application sources
 
 State each rule in prose with exact identifiers, and link the complete example that shows it.
