@@ -39,7 +39,7 @@ Some functions accept only an external input and a proof, the shape a client sen
 
 Each operation returns a new handle that nobody can use after the transaction. Call `FHE.allowThis` on handles you store and `FHE.allow(handle, user)` for users who should read them. When a function accepts an existing handle as an argument, check `FHE.isSenderAllowed(handle)`.
 
-To let a backend decrypt for a user, the user calls `delegateForUserDecryption` on the ACL contract. `FHE.delegateUserDecryption` delegates the calling contract's own rights instead, and passing `address(this)` as its contract always reverts. See [user decryption delegation](https://docs.zama.org/protocol/solidity-guides/smart-contract/acl/delegation.md).
+To let a backend decrypt for a user, the user calls `delegateForUserDecryption` on the ACL contract. `FHE.delegateUserDecryption` delegates the calling contract's own rights instead, and passing `address(this)` as its contract always reverts. See [user decryption delegation](https://docs.zama.org/protocol/solidity-guides/acl/delegation.md).
 
 ### Reveal with a proof, once
 
@@ -51,4 +51,4 @@ Inherit the config for your chain from `@fhevm/solidity/config/ZamaConfig.sol`. 
 
 ### Respect what encrypted operations can do
 
-`FHE.div` and `FHE.rem` need a plaintext divisor. For `a * b / c`, use `FHE.mulDiv(a, b, c)`. It computes the product at a wider width, so the product does not overflow before the division. The divisor `c` must be plaintext, and `FHE.mulDiv` supports `euint8` to `euint64` only. A bounded random value needs a power-of-two bound. Arithmetic wraps on overflow, so bound values where it matters. Use the smallest type that fits and plaintext operands for public values. Check the installed `FHE.sol` or the [function reference](https://docs.zama.org/protocol/solidity-guides/smart-contract/functions.md) for supported overloads.
+`FHE.div` and `FHE.rem` need a plaintext divisor. For `a * b / c`, use `FHE.mulDiv(a, b, c)`. It computes the product at a wider width, so the product does not overflow before the division. The divisor `c` must be plaintext, and `FHE.mulDiv` supports `euint8` to `euint64` only. A bounded random value needs a power-of-two bound. Arithmetic wraps on overflow, so bound values where it matters. Use the smallest type that fits and plaintext operands for public values. Check the installed `FHE.sol` or the [function reference](https://docs.zama.org/protocol/solidity-guides/api-reference/core-functions.md) for supported overloads.
