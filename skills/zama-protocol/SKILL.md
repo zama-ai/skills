@@ -28,7 +28,7 @@ The client encrypts a value for a specific contract and sender. That contract im
 
 ### Access is granted explicitly
 
-Every handle has an access list. A contract grants itself access to keep using a stored value, grants a user access to values that user may decrypt, and grants another contract temporary access before passing it a handle. A user can decrypt only when both the user and the contract are on the list. A signed permit adds no one.
+Every handle has an access list. A contract grants itself access to keep using a stored value, grants a user access to values that user may decrypt, and grants another contract temporary access before passing it a handle. A user can decrypt only when both the user and the contract are on the list. A user on the list can also delegate decryption for that contract to another account. A signed permit adds no one.
 
 ### Encrypted conditions cannot steer control flow
 
@@ -44,4 +44,4 @@ Addresses, timing, which functions run, plaintext deposits and withdrawals, and 
 
 ## Check before you rely on a version
 
-Packages, protocol releases and deployments change. Read the installed package versions and the [protocol changelog](https://docs.zama.org/protocol/changelog) before using a version-specific behavior, and look up addresses instead of recalling them. To find any docs page, search the index at `https://docs.zama.org/protocol/llms.txt` and open its `.md` links.
+Packages, protocol releases and deployments change. Read the installed package versions and the [protocol changelog](https://docs.zama.org/protocol/changelog) before using a version-specific behavior, and look up addresses instead of recalling them. To find any docs page, search the index at `https://docs.zama.org/protocol/llms.txt` and open its `.md` links. An agent that supports MCP can query `https://docs.zama.org/protocol/~gitbook/mcp` instead. Skip pages under `/v0.11/` and `/v0.12/`, which document older APIs.
