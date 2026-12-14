@@ -71,6 +71,6 @@ State each rule in prose with exact identifiers, and link the complete example t
 
 - **Zama Docs:** https://docs.zama.org
 - **Protocol addresses:** https://github.com/zama-ai/protocol-registry
-- **FHEVM Solidity:** https://github.com/zama-ai/fhevm
+- **FHEVM Solidity:** https://docs.zama.org/protocol/solidity-guides (package `@fhevm/solidity`)
 - **SDK:** https://github.com/zama-ai/sdk
 - **OpenZeppelin Confidential Contracts:** https://github.com/OpenZeppelin/openzeppelin-confidential-contracts
