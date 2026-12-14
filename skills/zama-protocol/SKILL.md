@@ -36,7 +36,7 @@ Every handle has an access list. A contract grants itself access to keep using a
 
 ### Decryption is asynchronous and proven
 
-Users decrypt their own values off-chain through the SDK. To use a plaintext on-chain, the contract marks the handle publicly decryptable, someone fetches the value with a KMS proof off-chain, and the contract verifies that proof against the handle it stored.
+Users decrypt their own values off-chain through the SDK, with a signed request. From v0.14, a smart-contract wallet such as a Safe or an ERC-4337 account can sign it with ERC-1271. The same release lets a user revoke every permit signed before a timestamp with `ACL.invalidateDecryptionSignaturesBefore`. To use a plaintext on-chain, the contract marks the handle publicly decryptable, someone fetches the value with a KMS proof off-chain, and the contract verifies that proof against the handle it stored.
 
 ### Values are private, metadata is not
 

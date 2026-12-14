@@ -14,7 +14,7 @@ Unshielding takes two transactions: an unwrap, then a finalization once the decr
 
 ## Permissions are four different things
 
-A decryption permit (signed off-chain), on-chain decryption delegation, a token operator and an ERC-20 allowance each grant something different. Delegated decryption support differs between releases. Check the [delegated decryption guide](https://docs.zama.org/protocol/sdk/guides/delegated-decryption.md) and the installed declarations before promising it.
+A decryption permit (signed off-chain), on-chain decryption delegation, a token operator and an ERC-20 allowance each grant something different. From v0.14, one decryption request can mix handles the user owns with handles delegated to them. Check the [delegated decryption guide](https://docs.zama.org/protocol/sdk/guides/delegated-decryption.md) and the installed declarations before promising it.
 
 ## Waits and cancellation
 
