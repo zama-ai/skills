@@ -13,7 +13,7 @@ Load **zama-protocol** first. Open `references/patterns.md` for Node services, u
 App code imports `@zama-fhe/sdk`, plus `@zama-fhe/react-sdk` for React.
 
 - Do not import `@fhevm/sdk`. It is the SDK's internal backend, and the SDK pins the matching version. Hardhat test tooling may still need it installed.
-- Do not use `@zama-fhe/relayer-sdk`. It is deprecated. Code that calls `createInstance()` comes from it. Migrate such code to `@zama-fhe/sdk`.
+- Do not use `@zama-fhe/relayer-sdk`. It is deprecated in favor of `@zama-fhe/sdk`, which builds on `@fhevm/sdk`. Code that calls `createInstance()` comes from it, including the client code in some docs pages. Migrate such code to `@zama-fhe/sdk`.
 
 ## Work from the installed release, not from memory
 

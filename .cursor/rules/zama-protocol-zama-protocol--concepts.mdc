@@ -23,7 +23,7 @@ Reveal only what settlement needs. Values that are only paid out can move as enc
 
 ## Budget cost and latency
 
-The host chain meters FHE work in HCU. Each transaction has a cap on total HCU and a separate cap on the depth of operations that depend on each other. The caps limit one transaction. They do not promise throughput. Count every FHE operation, including those inside token transfers, and the longest chain of dependent operations: that chain sets latency. Costs per operation are in the [HCU table](https://docs.zama.org/protocol/solidity-guides/development-guide/hcu). Mock gas says nothing about coprocessor latency. Measure on a real network.
+The host chain meters FHE work in HCU. Each transaction has a cap on total HCU and a separate cap on the depth of operations that depend on each other. The caps limit one transaction. They do not promise throughput. Count every FHE operation, including those inside token transfers, and the longest chain of dependent operations: that chain sets latency. Costs per operation are in the [HCU table](https://docs.zama.org/protocol/solidity-guides/hcu/costs.md). Mock gas says nothing about coprocessor latency. Measure on a real network.
 
 ## How the pieces fit
 
