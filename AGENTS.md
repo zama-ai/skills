@@ -45,13 +45,13 @@ tests/                          # Generator regression checks
 - [Protocol registry](https://github.com/zama-ai/protocol-registry) — deployed addresses
 - The SDK's version-tagged `llms.txt` and official `examples/` — client code
 - The Hardhat and Foundry tutorials in the [Solidity guides](https://docs.zama.org/protocol/solidity-guides) — complete contracts with tests
-- The Solidity code map — Etherscan-verified mainnet application sources
+- The Solidity code map — verified mainnet application sources
 
 State each rule in prose with exact identifiers, and link the complete example that shows it.
 
 **Use ERC-7984** for any confidential token work. Never reimplement encrypted balances, allowances, or transfers.
 
-**Publish only public, verifiable content.** No private code, private links, internal discussions or people's names. Every statement must be supported by public docs, published packages or verified on-chain source. Application code pointers lead to Etherscan-verified mainnet source, including current proxy implementations.
+**Publish only public, verifiable content.** No private code, private links, internal discussions or people's names. Every statement must be supported by public docs, published packages or verified on-chain source. Application code pointers lead to verified mainnet source on the block explorer the registry lists, including current proxy implementations.
 
 **No duplication across skills.** zama-protocol holds the model shared by contracts and clients. zama-solidity holds contract rules; zama-typescript holds client rules. Both load zama-protocol first.
 
