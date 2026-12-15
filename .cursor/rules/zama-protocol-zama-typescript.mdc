@@ -44,6 +44,7 @@ The React examples show provider setup and the confidential token flows.
 
 - **Encrypt for the contract that imports the value.** Pass that contract's address and the user's address, and send the returned encrypted values and proof to it unchanged.
 - **Ask for decryption permission on a click.** Wait for a valid permit before running decrypt queries, so pages never open a wallet prompt on load.
+- **Scope permits narrowly.** From v0.14, a permit that names no contracts is valid for every contract. Anyone who holds that permit and its transport private key can then decrypt everything the user can until it expires. Name the contracts when the app needs only a few, keep validity short, and protect the stored key pair as carefully as the permit.
 - **Make the contract an operator first.** A contract that pulls confidential tokens with `confidentialTransferFrom` must be the holder's operator on that token. The expiry is in Unix seconds.
 - **Expect results later.** A mined receipt does not mean results can be decrypted. Show pending and error states, and re-read handles after each transaction.
 - **Use `cleartext()` only on local test chains.** It does not encrypt.
