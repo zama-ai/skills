@@ -36,7 +36,7 @@ Every handle has an access list. A contract grants itself access to keep using a
 
 ### Decryption is asynchronous and proven
 
-Users decrypt their own values off-chain through the SDK. To use a plaintext on-chain, the contract marks the handle publicly decryptable, someone fetches the value with a KMS proof off-chain, and the contract verifies that proof against the handle it stored.
+Users decrypt their own values off-chain through the SDK, with a signed request. From v0.14, a smart-contract wallet such as a Safe or an ERC-4337 account can sign it with ERC-1271. The same release lets a user revoke every permit signed before a timestamp with `ACL.invalidateDecryptionSignaturesBefore`. To use a plaintext on-chain, the contract marks the handle publicly decryptable, someone fetches the value with a KMS proof off-chain, and the contract verifies that proof against the handle it stored.
 
 ### Values are private, metadata is not
 
@@ -44,4 +44,4 @@ Addresses, timing, which functions run, plaintext deposits and withdrawals, and 
 
 ## Check before you rely on a version
 
-Packages, protocol releases and deployments change. Read the installed package versions and the [protocol changelog](https://docs.zama.org/protocol/changelog) before using a version-specific behavior, and look up addresses instead of recalling them. To find any docs page, search the index at `https://docs.zama.org/protocol/llms.txt` and open its `.md` links. An agent that supports MCP can query `https://docs.zama.org/protocol/~gitbook/mcp` instead. Skip pages under `/v0.11/` and `/v0.12/`, which document older APIs.
+Packages, protocol releases and deployments change. Read the installed package versions and the [protocol changelog](https://docs.zama.org/protocol/changelog) before using a version-specific behavior. The changelog shows which protocol version each network runs and which SDK release supports it. Use the release that matches the network you deploy to, and look up addresses instead of recalling them. To find any docs page, search the index at `https://docs.zama.org/protocol/llms.txt` and open its `.md` links. An agent that supports MCP can query `https://docs.zama.org/protocol/~gitbook/mcp` instead. Skip pages under `/v0.11/` and `/v0.12/`, which document older APIs.

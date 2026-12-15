@@ -26,7 +26,7 @@ Ordinary Solidity safety still applies: checks-effects-interactions, `nonReentra
 
 ### Import an input where it was encrypted, then pass the handle
 
-`FHE.fromExternal(input, proof)` works only in the contract the client encrypted for. To pay with it, call `FHE.allowTransient(amount, address(token))`, then `token.confidentialTransferFrom(msg.sender, address(this), amount)`. Passing the input and proof on to the token fails. Grant the same temporary access before handing a stored handle to another contract.
+`FHE.fromExternal(input, proof)` works only in the contract the client encrypted for. To pay with it, call `FHE.allowTransient(amount, address(token))`, then `token.confidentialTransferFrom(msg.sender, address(this), amount)`. Passing the input and proof on to the token fails. Grant the same temporary access before handing a stored handle to another contract. From v0.14, `FHE.fromExternal` no longer gives your contract's caller temporary access to the imported value. If the caller needs it in the same transaction, call `FHE.allowTransient(value, msg.sender)`.
 
 Credit the amount the transfer returns, never the amount requested: an ERC-7984 transfer the sender cannot pay moves an encrypted zero instead of reverting.
 
