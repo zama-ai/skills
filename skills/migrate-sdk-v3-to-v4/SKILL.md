@@ -30,7 +30,7 @@ Do not rely on prior knowledge of the Zama SDK or fall back to the deprecated `@
    npx codemod @zama-fhe/sdk-migration-v4
    ```
 
-   This applies mechanical rewrites (`DecryptPublicValuesResult`, `NoCiphertextError`, `useWrapperDiscovery` `tokenAddress` -> `erc20Address`, `{ proof: false }` removal, registry lookup method renames) and inserts `// TODO(zama-v4): ...` comments at call sites requiring a semantic decision.
+   This applies deterministic mechanical rewrites (`DecryptPublicValuesResult`, removing `tokenAddress` from `useWrapperDiscovery` / updating `wrapperDiscoveryQueryOptions`, `zamaQueryKeys.wrapperDiscovery.all`, `{ proof: false }` removal, registry lookup method renames) and inserts `// TODO(zama-v4): ...` comments at call sites requiring a semantic decision (including `NoCiphertextError` so callers explicitly add `statusCode === 400`).
 3. **Bump packages to v4 immediately and run the type checker.** Upgrade `@zama-fhe/sdk` and `@zama-fhe/react-sdk` to `^4` (and `zama_sdk` to `4` in `Cargo.toml` / Go module path to `/v4` in `go.mod`, if present) so v4 `.d.ts` declarations and `node_modules/@zama-fhe/sdk/MIGRATION.md` are installed locally, then run `tsc --noEmit` (or `go test ./...` / `cargo check`) to collect the exact remaining compile errors.
 4. **Resolve every `TODO(zama-v4)` marker and compiler error, then remove the markers.**
    - **`decryptPublicValues` / `useDecryptPublicValues`:** if the caller reads `decryptionProof` or `abiEncodedClearValues`, switch to `decryptPublicValuesWithProof` / `useDecryptPublicValuesWithProof`; otherwise read `result[handle]` directly instead of `result.clearValues[handle]`.
