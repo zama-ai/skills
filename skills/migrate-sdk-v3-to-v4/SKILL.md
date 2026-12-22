@@ -51,7 +51,7 @@ Do not rely on prior knowledge of the Zama SDK or fall back to the deprecated `@
 Always audit these explicitly even after `tsc --noEmit` passes:
 
 - **All-token batch failure no longer rejects.** `Token.batchBalancesOf`, `Token.batchDecryptBalancesAs`, `useConfidentialBalances`, and `useBatchDecryptBalancesAs` now resolve with empty `results` and per-token errors in `errors`. Audit every caller's `catch` or `isError` branch so it also checks `errors`.
-- **`listPairs` has no on-chain fallback.** It reads only the chain's token list and throws `ConfigurationError` (missing list) or `TokenListReadFailedError` (fetch failure). Custom chains or custom `registryAddresses` need `tokenListUrl` / `tokenListUrls`.
+- **`listPairs` has no on-chain fallback.** It reads only the chain's token list. Built-in presets for `mainnet`, `sepolia`, and `bscTestnet` are already wired to `registry.zama.org` and work out of the box; chains without a published list (`polygon`, `hoodi`, `hardhat`, `polygonAmoy`, or custom chains / custom `registryAddresses` without `tokenListUrl` / `tokenListUrls`) throw `ConfigurationError`, and fetch failures throw `TokenListReadFailedError`.
 - **`hoodi` and `hardhat` presets target protocol v0.14.** Old Hoodi wrapper tokens will not work with the v4 preset, and Hardhat requires a matching v0.14 local stack.
-- **New permits are V2 only.** Permit creation and decryption on chains not yet on protocol v0.14 throw `UnifiedPermitNotSupportedError` before any wallet prompt.
+- **New permits are V2 only.** All built-in hosted presets are already on protocol v0.14, but custom or outdated local chains not yet on v0.14 throw `UnifiedPermitNotSupportedError` before any wallet prompt.
 - **`NoCiphertextError` replacement.** If a caller matched `NoCiphertextError` specifically for HTTP 400, check `err instanceof RelayerRequestFailedError && err.statusCode === 400` rather than catching every `RelayerRequestFailedError`.
