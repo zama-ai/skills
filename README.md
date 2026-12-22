@@ -6,15 +6,16 @@ Built on [Zama's FHEVM](https://docs.zama.org/protocol) — Fully Homomorphic En
 
 ## What is this?
 
-A plugin (id: `zama-protocol`, in the `zama-skills` marketplace) bundling three skills that teach AI agents how to build confidential dApps with FHEVM. Fills the gaps where stock models get encrypted smart contracts wrong.
+A plugin (id: `zama-protocol`, in the `zama-skills` marketplace) bundling skills that teach AI agents how to build and upgrade confidential dApps with FHEVM. Fills the gaps where stock models get encrypted smart contracts wrong.
 
-| Skill               | What it covers                                                                       |
-| ------------------- | ------------------------------------------------------------------------------------ |
-| **zama-protocol**   | The FHEVM model, package choice, planning, deployed addresses                        |
-| **zama-solidity**   | Encrypted Solidity — contract rules, maintained examples, ERC-7984, reveals, Hardhat/Foundry |
-| **zama-typescript** | Clients with `@zama-fhe/sdk` — React, viem, ethers, Node, official examples           |
+| Skill                    | What it covers                                                                             |
+| ------------------------ | ------------------------------------------------------------------------------------------ |
+| **zama-protocol**        | The FHEVM model, package choice, planning, deployed addresses                              |
+| **zama-solidity**        | Encrypted Solidity — contract rules, maintained examples, ERC-7984, reveals, Hardhat/Foundry |
+| **zama-typescript**      | Clients with `@zama-fhe/sdk` — React, viem, ethers, Node, official examples                |
+| **migrate-sdk-v3-to-v4** | Upgrading `@zama-fhe/sdk`, `@zama-fhe/react-sdk`, and Go/Rust clients from v3.x to v4.x    |
 
-All three install together. Their descriptions route protocol questions to `zama-protocol`, contract work to `zama-solidity`, and client work to `zama-typescript`. Contract and client skills load `zama-protocol` first, and references are read only when a task needs them. The skills point to maintained sources — the protocol registry, OpenZeppelin, the SDK's version-matched docs and examples, and verified mainnet contracts — rather than copying tutorials.
+All skills install together. Their descriptions route protocol questions to `zama-protocol`, contract work to `zama-solidity`, client work to `zama-typescript`, and v3-to-v4 upgrades to `migrate-sdk-v3-to-v4`. Contract and client skills load `zama-protocol` first, and references are read only when a task needs them. The skills point to maintained sources — the protocol registry, OpenZeppelin, the SDK's version-matched docs and examples, and verified mainnet contracts — rather than copying tutorials.
 
 ## Install
 

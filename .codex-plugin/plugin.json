@@ -1,6 +1,6 @@
 {
   "name": "zama-protocol",
-  "description": "Three skills for building confidential dApps on Zama's FHEVM: the protocol model and deployed addresses, encrypted Solidity, and TypeScript clients with @zama-fhe/sdk.",
+  "description": "Skills for building and upgrading confidential dApps on Zama's FHEVM: the protocol model and deployed addresses, encrypted Solidity, TypeScript clients with @zama-fhe/sdk, and v3-to-v4 SDK migration.",
   "author": {
     "name": "Zama Team",
     "email": "plugins@zama.ai",
@@ -20,11 +20,11 @@
     "smart-contracts",
     "confidential-computing"
   ],
-  "version": "0.4.2",
+  "version": "0.4.3",
   "skills": "./skills/",
   "interface": {
     "displayName": "zama-protocol",
-    "shortDescription": "Three skills for building confidential dApps on Zama's FHEVM: the protocol model and deployed addresses, encrypted Solidity, and TypeScript clients with @zama-fhe/sdk.",
+    "shortDescription": "Skills for building and upgrading confidential dApps on Zama's FHEVM: the protocol model and deployed addresses, encrypted Solidity, TypeScript clients with @zama-fhe/sdk, and v3-to-v4 SDK migration.",
     "developerName": "Zama Team",
     "category": "Developer Tools",
     "capabilities": [

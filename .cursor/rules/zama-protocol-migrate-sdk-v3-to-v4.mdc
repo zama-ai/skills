@@ -1,0 +1,59 @@
+---
+description: Migrate or upgrade an application from @zama-fhe/sdk, @zama-fhe/react-sdk, or the Go/Rust daemon clients v3.x to v4.x. Runs the @zama-fhe/sdk-migration-v4 codemod, upgrades dependencies to v4, resolves semantic breaking changes, and audits silent runtime traps. Use when upgrading or migrating a Zama SDK integration to v4.
+alwaysApply: false
+---
+
+# migrate-sdk-v3-to-v4
+
+_migrate-sdk-v3-to-v4 skill (zama-protocol plugin)_
+
+# Migrate Zama SDK from v3 to v4
+
+Use this workflow whenever upgrading a repository from `@zama-fhe/sdk`, `@zama-fhe/react-sdk`, or the Go/Rust daemon clients v3.x to v4.x.
+
+## Source of truth
+
+- **Migration guide:** read `node_modules/@zama-fhe/sdk/MIGRATION.md` once v4 is installed (offline, version-matched), or fetch [Migrate from v3 to v4](https://docs.zama.org/protocol/sdk/beta/migration/migrate-v3-to-v4.md) beforehand.
+- **Exact TypeScript signatures:** read the installed v4 `.d.ts` declarations under `node_modules/@zama-fhe/` and rely on `tsc --noEmit` errors.
+- **Behavioral guides and examples:** use the Zama Docs MCP server if connected, or `https://raw.githubusercontent.com/zama-ai/sdk/v<version>/llms.txt`.
+
+Do not rely on prior knowledge of the Zama SDK or fall back to the deprecated `@zama-fhe/relayer-sdk` (`createInstance` / `initSDK`).
+
+## Scope rules
+
+- **Behavior-preserving only.** Do not refactor unrelated code, change app logic, or adopt optional new v4 features (`WILDCARD_PERMIT`, `invalidateDecryptionSignatures`, typed `type` decryption, or relayer `cache` TTLs) during the upgrade pass.
+- **Keep mechanical and semantic changes separable.** Run the codemod first so its diff can be reviewed or committed independently from manual semantic fixes.
+
+## Migration workflow
+
+1. **Audit and plan.** List every file importing `@zama-fhe/sdk`, `@zama-fhe/react-sdk`, or `github.com/zama-ai/sdk/clients/go/v3`, plus Node.js runtime configs (`.nvmrc`, `engines.node`, Dockerfiles, CI workflows). Map each file to the applicable migration steps.
+2. **Run the deterministic codemod first (TypeScript/TSX).** On a clean git tree, run:
+
+   ```bash
+   npx codemod @zama-fhe/sdk-migration-v4
+   ```
+
+   This applies mechanical rewrites (`DecryptPublicValuesResult`, `NoCiphertextError`, `useWrapperDiscovery` `tokenAddress` -> `erc20Address`, `{ proof: false }` removal, registry lookup method renames) and inserts `// TODO(zama-v4): ...` comments at call sites requiring a semantic decision.
+3. **Bump packages to v4 immediately and run the type checker.** Upgrade `@zama-fhe/sdk` and `@zama-fhe/react-sdk` to `^4` using the repository's package manager so v4 `.d.ts` declarations and `node_modules/@zama-fhe/sdk/MIGRATION.md` are installed locally, then run `tsc --noEmit` to collect the exact remaining compile errors.
+4. **Resolve every `TODO(zama-v4)` marker and compiler error, then remove the markers.**
+   - **`decryptPublicValues` / `useDecryptPublicValues`:** if the caller reads `decryptionProof` or `abiEncodedClearValues`, switch to `decryptPublicValuesWithProof` / `useDecryptPublicValuesWithProof`; otherwise read `result[handle]` directly instead of `result.clearValues[handle]`.
+   - **`batchDecryptBalancesAs` / `useBatchDecryptBalancesAs`:** destructure `{ results, errors }`, remove `onError`, and read failures from `errors`.
+   - **Registry lookups:** `getConfidentialToken`, `getUnderlyingToken`, `useConfidentialTokenAddress`, `useTokenAddress`, and their query options now return `Address | null` directly (revoked pairs return `null`). Remove `[isValid, address]` tuple destructuring and `.isValid` checks.
+   - **`wrapperDiscoveryQueryOptions`:** pass a `ZamaSDK` instance instead of `WrappersRegistry`.
+   - **Removed registry enumeration APIs:** migrate `getTokenPairs*`, `useTokenPairs*`, `tokenPairs*QueryOptions`, and `DefaultRegistryAddresses` to `listPairs` / `useListPairs` / `listPairsQueryOptions` (or chain preset `registryAddress`).
+5. **Apply non-codemod changes.**
+   - Upgrade Node.js to 26+ across runtime configs, CI, and containers.
+   - Add required `protocolConfigContractAddress` and `tokenListUrl` (URL or `undefined`) to custom `FheChain` definitions (and `ProtocolConfigContractAddress` / `protocol_config_contract_address` in Go/Rust).
+   - If the app inspects EIP-712 permit typed data (offline signing), update for V2 permits (`durationSeconds`, `allowedContracts`, `userAddress`, `UserDecryptRequestVerification`, and `delegatorAddress` alongside `eip712`).
+   - For Go/Rust clients: bump Go module path to `/v4`, update `DecryptPublicValues` callers needing proofs to `DecryptPublicValuesWithProof` / `decrypt_public_values_with_proof`, and upgrade client and daemon image together.
+6. **Verify.** Run the type checker, test suite, and the migration guide's leftover-symbol `rg` sweep (confirming zero `TODO(zama-v4)` comments remain). Flag any infrastructure/runtime items (Node 26 deploy images, v0.14 Hoodi contracts, offline EIP-712 signers) in the final summary.
+
+## Silent runtime traps (TypeScript will not catch these)
+
+Always audit these explicitly even after `tsc --noEmit` passes:
+
+- **All-token batch failure no longer rejects.** `Token.batchBalancesOf`, `Token.batchDecryptBalancesAs`, `useConfidentialBalances`, and `useBatchDecryptBalancesAs` now resolve with empty `results` and per-token errors in `errors`. Audit every caller's `catch` or `isError` branch so it also checks `errors`.
+- **`listPairs` has no on-chain fallback.** It reads only the chain's token list and throws `ConfigurationError` (missing list) or `TokenListReadFailedError` (fetch failure). Custom chains or custom `registryAddresses` need `tokenListUrl` / `tokenListUrls`.
+- **`hoodi` and `hardhat` presets target protocol v0.14.** Old Hoodi wrapper tokens will not work with the v4 preset, and Hardhat requires a matching v0.14 local stack.
+- **New permits are V2 only.** Permit creation and decryption on chains not yet on protocol v0.14 throw `UnifiedPermitNotSupportedError` before any wallet prompt.
+- **`NoCiphertextError` replacement.** If a caller matched `NoCiphertextError` specifically for HTTP 400, check `err instanceof RelayerRequestFailedError && err.statusCode === 400` rather than catching every `RelayerRequestFailedError`.
