@@ -23,7 +23,7 @@ Do not rely on prior knowledge of the Zama SDK or fall back to the deprecated `@
 
 ## Migration workflow
 
-1. **Audit and plan.** List every file importing `@zama-fhe/sdk`, `@zama-fhe/react-sdk`, or `github.com/zama-ai/sdk/clients/go/v3`, plus Node.js runtime configs (`.nvmrc`, `engines.node`, Dockerfiles, CI workflows). Map each file to the applicable migration steps.
+1. **Audit and plan.** List every file importing `@zama-fhe/sdk`, `@zama-fhe/react-sdk`, `github.com/zama-ai/sdk/clients/go/v3`, or `zama_sdk` (`Cargo.toml` / `.rs` files), plus Node.js runtime configs (`.nvmrc`, `engines.node`, Dockerfiles, CI workflows). Map each file to the applicable migration steps.
 2. **Run the deterministic codemod first (TypeScript/TSX).** On a clean git tree, run:
 
    ```bash
@@ -31,13 +31,14 @@ Do not rely on prior knowledge of the Zama SDK or fall back to the deprecated `@
    ```
 
    This applies mechanical rewrites (`DecryptPublicValuesResult`, `NoCiphertextError`, `useWrapperDiscovery` `tokenAddress` -> `erc20Address`, `{ proof: false }` removal, registry lookup method renames) and inserts `// TODO(zama-v4): ...` comments at call sites requiring a semantic decision.
-3. **Bump packages to v4 immediately and run the type checker.** Upgrade `@zama-fhe/sdk` and `@zama-fhe/react-sdk` to `^4` using the repository's package manager so v4 `.d.ts` declarations and `node_modules/@zama-fhe/sdk/MIGRATION.md` are installed locally, then run `tsc --noEmit` to collect the exact remaining compile errors.
+3. **Bump packages to v4 immediately and run the type checker.** Upgrade `@zama-fhe/sdk` and `@zama-fhe/react-sdk` to `^4` (and `zama_sdk` to `4` in `Cargo.toml` / Go module path to `/v4` in `go.mod`, if present) so v4 `.d.ts` declarations and `node_modules/@zama-fhe/sdk/MIGRATION.md` are installed locally, then run `tsc --noEmit` (or `go test ./...` / `cargo check`) to collect the exact remaining compile errors.
 4. **Resolve every `TODO(zama-v4)` marker and compiler error, then remove the markers.**
    - **`decryptPublicValues` / `useDecryptPublicValues`:** if the caller reads `decryptionProof` or `abiEncodedClearValues`, switch to `decryptPublicValuesWithProof` / `useDecryptPublicValuesWithProof`; otherwise read `result[handle]` directly instead of `result.clearValues[handle]`.
    - **`batchDecryptBalancesAs` / `useBatchDecryptBalancesAs`:** destructure `{ results, errors }`, remove `onError`, and read failures from `errors`.
    - **Registry lookups:** `getConfidentialToken`, `getUnderlyingToken`, `useConfidentialTokenAddress`, `useTokenAddress`, and their query options now return `Address | null` directly (revoked pairs return `null`). Remove `[isValid, address]` tuple destructuring and `.isValid` checks.
    - **`wrapperDiscoveryQueryOptions`:** pass a `ZamaSDK` instance instead of `WrappersRegistry`.
    - **Removed registry enumeration APIs:** migrate `getTokenPairs*`, `useTokenPairs*`, `tokenPairs*QueryOptions`, and `DefaultRegistryAddresses` to `listPairs` / `useListPairs` / `listPairsQueryOptions` (or chain preset `registryAddress`).
+   - **`getConfidentialTokenAddressContract` / `readConfidentialTokenAddressContract`:** now decode upgraded registries only (throwing `ConfigurationError` on a pre-upgrade match); switch to `WrappersRegistry.getConfidentialToken` if both registry versions must be supported.
 5. **Apply non-codemod changes.**
    - Upgrade Node.js to 26+ across runtime configs, CI, and containers.
    - Add required `protocolConfigContractAddress` and `tokenListUrl` (URL or `undefined`) to custom `FheChain` definitions (and `ProtocolConfigContractAddress` / `protocol_config_contract_address` in Go/Rust).
