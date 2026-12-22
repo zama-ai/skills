@@ -58,7 +58,8 @@ State each rule in prose with exact identifiers, and link the complete example t
 ## Editing
 
 1. Edit the relevant `skills/<name>/SKILL.md` or files under `skills/<name>/references/`.
-2. Bump the version in `.claude-plugin/marketplace.json` — that's the single source of truth.
+2. Bump both `metadata.version` and `plugins[0].version` in `.claude-plugin/marketplace.json` to the same value. That file is the single source of truth, and CI rejects a mismatch.
+3. Regenerate the derived files and commit them: `uv run scripts/translate_for_cursor.py` and `uv run scripts/generate_codex_artifacts.py`. The pre-commit hooks do this if installed; CI rejects stale output.
 
 ### Before adding content
 
