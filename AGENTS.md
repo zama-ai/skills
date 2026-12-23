@@ -4,9 +4,9 @@ This file provides guidance to AI coding agents (Claude Code, Cursor, Copilot, e
 
 ## Project
 
-A Claude Code plugin (id: `zama-protocol`, marketplace: `zama-skills`) bundling three skills for AI agents building confidential smart contracts with Zama's FHEVM. Note: the plugin id happens to match one of the bundled skill names — context disambiguates.
+An Agent Skills plugin (id: `zama-protocol`, marketplace: `zama-skills`) bundling skills for AI coding agents (Claude Code, Codex, Cursor, Antigravity, and other `SKILL.md`-compatible agents) building and upgrading confidential smart contracts with Zama's FHEVM. Note: the plugin id happens to match one of the bundled skill names — context disambiguates.
 
-- **Install:** `/plugin marketplace add zama-ai/skills && /plugin install zama-protocol@zama-skills`
+- **Install:** `npx skills add zama-ai/skills` (or `/plugin marketplace add zama-ai/skills && /plugin install zama-protocol@zama-skills` in Claude Code)
 - **License:** BSD-3-Clause-Clear
 
 ## Skills
@@ -16,6 +16,7 @@ A Claude Code plugin (id: `zama-protocol`, marketplace: `zama-skills`) bundling 
 | `zama-protocol` | The FHEVM model shared by contracts and clients, package choice, planning, deployed addresses |
 | `zama-solidity` | Writing/reviewing encrypted Solidity — contract rules with examples, ERC-7984, reveals, deployed apps, Hardhat/Foundry |
 | `zama-typescript` | Clients with `@zama-fhe/sdk` — version-matched docs and examples, rules that hold across releases |
+| `migrate-sdk-v3-to-v4` | Upgrading `@zama-fhe/sdk`, `@zama-fhe/react-sdk`, and Go/Rust clients from v3.x to v4.x |
 
 ## Structure
 
